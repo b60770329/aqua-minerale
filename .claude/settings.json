@@ -1,7 +1,11 @@
 {
   "permissions": {
     "allow": [
-      "Bash(git config *)"
+      "Bash(git config *)",
+      "Bash(npx --yes playwright --version)",
+      "Bash(npx --yes playwright install chromium)",
+      "Read(//c/tmp/pw-shot/**)",
+      "Bash(node shoot.js)"
     ]
   }
 }
