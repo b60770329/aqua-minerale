@@ -218,42 +218,18 @@ p {
   position: relative;
   min-height: 92vh;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   overflow: hidden;
+  padding: 132px 0 56px;
+  background: linear-gradient(155deg, var(--color-brand-dark) 0%, #082436 65%, #061a28 100%);
 }
 
-.hero-bg {
-  position: absolute;
-  inset: 0;
-  background-image: url("images/buttle1.jpg");
-  background-size: cover;
-  background-position: center 30%;
-  transform: scale(1.02);
-}
-
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, rgba(6, 26, 39, 0.35) 0%, rgba(6, 26, 39, 0.15) 35%, rgba(4, 18, 28, 0.82) 100%);
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  padding-bottom: 72px;
-  padding-top: 140px;
-  max-width: 640px;
-}
-
-.hero-card {
-  background: linear-gradient(165deg, rgba(6, 20, 32, 0.72), rgba(4, 14, 22, 0.58));
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: var(--radius-lg);
-  padding: 40px 44px;
-  box-shadow: 0 24px 60px rgba(4, 14, 22, 0.35);
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 0.95fr;
+  gap: 48px;
+  align-items: center;
+  width: 100%;
 }
 
 .hero .section-eyebrow {
@@ -262,13 +238,13 @@ p {
 
 .hero h1 {
   color: #ffffff;
-  font-size: clamp(34px, 6vw, 56px);
+  font-size: clamp(34px, 5vw, 54px);
 }
 
 .hero-text {
   color: rgba(255, 255, 255, 0.86);
   font-size: 17px;
-  max-width: 520px;
+  max-width: 480px;
 }
 
 .hero-actions {
@@ -278,26 +254,25 @@ p {
   margin-top: 8px;
 }
 
-.scroll-cue {
-  position: absolute;
-  right: 32px;
-  bottom: 28px;
-  z-index: 2;
-  color: rgba(255, 255, 255, 0.75);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  writing-mode: vertical-rl;
+.hero-image-col {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  justify-content: center;
 }
 
-.scroll-cue::after {
-  content: "";
-  width: 1px;
-  height: 46px;
-  background: rgba(255, 255, 255, 0.55);
+.hero-image-frame {
+  width: 100%;
+  max-width: 620px;
+  aspect-ratio: 1024 / 572;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 30px 70px rgba(2, 10, 16, 0.45);
+  background: linear-gradient(155deg, var(--color-brand-dark), #082436);
+}
+
+.hero-image-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* -------------------- О продукте -------------------- */
@@ -662,17 +637,32 @@ p {
     align-items: flex-end;
   }
 
-  .hero-content {
-    padding-top: 120px;
-    padding-bottom: 56px;
+  .hero {
+    padding: 112px 0 48px;
+    min-height: auto;
   }
 
-  .hero-card {
-    padding: 32px 28px;
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    text-align: center;
   }
 
-  .scroll-cue {
-    display: none;
+  .hero-text {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-image-col {
+    order: -1;
+  }
+
+  .hero-image-frame {
+    max-width: 420px;
   }
 
   .about,
@@ -712,10 +702,6 @@ p {
 
   .order-form {
     padding: 24px 20px;
-  }
-
-  .hero-card {
-    padding: 26px 22px;
   }
 
   .spec-grid {
