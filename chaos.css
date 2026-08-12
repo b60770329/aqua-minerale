@@ -1,0 +1,145 @@
+/* =========================================================
+   ХАОС.CSS — временный эксперимент, поверх style.css
+   Чтобы вернуть аккуратный дизайн — верните ссылку на style.css
+   в <head> файла index.html.
+   ========================================================= */
+
+* {
+  box-sizing: content-box !important;
+  transition: none !important;
+  backdrop-filter: none !important;
+}
+
+html, body {
+  background: repeating-linear-gradient(
+    45deg,
+    #ff00e1, #ff00e1 22px,
+    #00ff6a 22px, #00ff6a 44px,
+    #00d4ff 44px, #00d4ff 66px,
+    #fff200 66px, #fff200 88px
+  ) fixed !important;
+  cursor: wait !important;
+}
+
+* {
+  font-family: "Comic Sans MS", "Papyrus", "Brush Script MT", cursive !important;
+  color: #ff0090 !important;
+  text-shadow:
+    2px 2px 0 #00ffea,
+    -2px -2px 0 #fff200,
+    0 0 12px #ff00ff !important;
+  letter-spacing: 1px !important;
+}
+
+h1, h2, h3, .logo span {
+  font-family: "Papyrus", "Comic Sans MS", fantasy !important;
+  color: #fff200 !important;
+  -webkit-text-stroke: 2px #ff0090;
+  transform: rotate(-3deg) skew(-4deg);
+  display: inline-block;
+  text-shadow:
+    4px 4px 0 #00d4ff,
+    -4px -4px 0 #ff0090,
+    0 0 30px #00ff6a !important;
+}
+
+p, span, li, label, a {
+  font-size: 19px !important;
+  line-height: 2.1 !important;
+}
+
+/* Хаотичные секции — каждая со своим кислотным фоном и наклоном */
+.hero {
+  background: repeating-linear-gradient(-45deg, #ff0090, #ff0090 14px, #7b00ff 14px, #7b00ff 28px) !important;
+  transform: rotate(1.5deg) scale(1.02);
+  border: 12px dashed #fff200 !important;
+}
+
+.about {
+  background: radial-gradient(circle at 20% 20%, #00ffea, #7b00ff 70%) !important;
+  transform: rotate(-1.5deg);
+}
+
+.characteristics {
+  background: repeating-radial-gradient(circle, #fff200, #fff200 10px, #ff0090 10px, #ff0090 20px) !important;
+  transform: rotate(1deg);
+}
+
+.reviews {
+  background: linear-gradient(90deg, #00ff6a, #00d4ff, #ff0090, #fff200) !important;
+  background-size: 400% 400% !important;
+}
+
+.order {
+  background: repeating-linear-gradient(30deg, #7b00ff, #7b00ff 18px, #ff0090 18px, #ff0090 36px) !important;
+}
+
+.site-footer {
+  background: repeating-linear-gradient(-30deg, #111, #111 10px, #fff200 10px, #fff200 20px) !important;
+}
+
+/* Кривые карточки, кнопки и картинки */
+.review-card,
+.spec-card,
+.order-form,
+.hero-image-frame,
+.about-image img {
+  border: 6px dotted #00ffea !important;
+  border-radius: 0 !important;
+  box-shadow: 14px 14px 0 #ff0090, -8px -8px 0 #00ff6a !important;
+}
+
+.review-card:nth-child(odd) { transform: rotate(-6deg); }
+.review-card:nth-child(even) { transform: rotate(5deg); }
+.spec-card:nth-child(3n+1) { transform: rotate(4deg) scale(1.05); }
+.spec-card:nth-child(3n+2) { transform: rotate(-5deg); }
+.spec-card:nth-child(3n+3) { transform: rotate(7deg) scale(0.95); }
+
+img {
+  filter: saturate(6) hue-rotate(120deg) contrast(1.4) !important;
+  transform: rotate(-4deg);
+}
+
+.btn {
+  background: repeating-linear-gradient(45deg, #fff200, #fff200 8px, #ff0090 8px, #ff0090 16px) !important;
+  border: 5px solid #00ffea !important;
+  border-radius: 0 !important;
+  transform: rotate(-4deg) skew(-6deg);
+  font-weight: 900 !important;
+  text-transform: uppercase !important;
+}
+
+.btn:hover {
+  transform: rotate(4deg) skew(6deg) scale(1.2);
+}
+
+.site-header {
+  background: repeating-linear-gradient(90deg, #ff0090, #ff0090 20px, #00d4ff 20px, #00d4ff 40px) !important;
+  border-bottom: 10px dashed #fff200 !important;
+}
+
+.logo-mark {
+  transform: rotate(45deg) scale(2);
+}
+
+/* Бегущая строка вместо спокойного текста */
+.hero-text {
+  display: inline-block;
+  white-space: nowrap;
+  animation: marquee 6s linear infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-150%); }
+}
+
+/* Лёгкое покачивание карточек — без резких вспышек и стробоскопа */
+.spec-card, .review-card, .btn {
+  animation: wiggle 2.4s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
